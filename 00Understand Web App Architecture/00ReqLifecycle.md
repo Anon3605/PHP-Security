@@ -107,3 +107,5 @@ Three ways to find if the process will work or not. As an attacker, let's learn 
 3. Algorithm Confusion: The server expects asymmentric signing but the trick is veryfying with the public key as an HMAC secret. And yeah you know, the public keys isn't a secret. Forge it anyway. 
 
 So basically you can't cause the signature stops the attacker. A penetration tester's job is to test whether the signature is actually engorces as developers misconfigure it cause they bunked the math classes and developed fear from cryptography. **Never assume the crypto is on. Verify it**
+
+**The server trusts a token (session ID or JWT). Everything else the client sends is an unverified claim. Your job is to find every place the server forgot to re-verify a claim it should have.**
